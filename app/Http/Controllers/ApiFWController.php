@@ -14,7 +14,7 @@ class ApiFWController extends Controller
 
         // Controlla se il device code è presente
         if (!$request->has('device') || $request->device == null) {
-            die("Invalid Request");
+            return response("Invalid Request");
         }
 
         // Cerca il firmware più recente per il device code
@@ -23,7 +23,7 @@ class ApiFWController extends Controller
             ->orderBy('version', 'desc')->first();
 
         if ($firmware == null) {
-            die("No firmware found");
+            return response("No firmware found");
         }
 
         if ($mobile) {
@@ -41,7 +41,7 @@ class ApiFWController extends Controller
     public function download(Request $request)
     {
         if (!$request->has('device') || $request->device == null) {
-            die("Invalid Request");
+            return response("Invalid Request");
         }
 
         $firmware = Firmware::where('device_code', $request->device)
@@ -49,7 +49,7 @@ class ApiFWController extends Controller
             ->orderBy('version', 'desc')->first();
 
         if ($firmware == null) {
-            die("No firmware found");
+            return response("No firmware found");
         }
 
         $filePath = storage_path('app/public/' . $firmware->bin_file);
