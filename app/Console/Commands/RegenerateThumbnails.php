@@ -5,7 +5,7 @@ namespace App\Console\Commands;
 use App\Models\News;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Laravel\Facades\Image;
+use Illuminate\Support\Facades\Image;
 
 class RegenerateThumbnails extends Command
 {
@@ -39,13 +39,9 @@ class RegenerateThumbnails extends Command
             $pathInfo = pathinfo($item->image);
             $thumbnailName = $pathInfo['dirname'] . '/' . $pathInfo['filename'] . '_thumb.jpg';
 
-            // Crea thumbnail 300x200 con compressione
-            $image = Image::read($imagePath);
-            $image->cover(300, 200);
-
-            // Salva thumbnail con qualità ridotta (70%)
-            $thumbnailPath = Storage::disk('public')->path($thumbnailName);
-            $image->toJpeg(70)->save($thumbnailPath);
+            // Crea thumbnail 300x200 in JPEG con qualità ridotta (70%) e lo salva sul disco public
+            $thumbnail = Image::fromPath($imagePath)->cover(300, 200)->toJpeg()->quality(70)->toBytes();
+            Storage::disk('public')->put($thumbnailName, $thumbnail);
 
             // Aggiorna record senza trigger observer
             $item->updateQuietly(['thumbnail' => $thumbnailName]);

@@ -2,12 +2,22 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Actions\EditAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use App\Filament\Resources\QuoteResource\Pages\ManageQuotes;
 use App\Filament\Clusters\Quotes;
 use App\Filament\Resources\QuoteResource\Pages;
 use App\Filament\Resources\QuoteResource\RelationManagers;
 use App\Models\Quote;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -20,7 +30,7 @@ class QuoteResource extends Resource
 
     protected static ?string $cluster = Quotes::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-archive-box';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-archive-box';
     protected static ?int $navigationSort = 1;
 
     public static function getNavigationLabel(): string
@@ -36,28 +46,28 @@ class QuoteResource extends Resource
         return __('quotes.plural');
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\Textarea::make('quote')
+        return $schema
+            ->components([
+                Textarea::make('quote')
                     ->label(__('quotes.single'))
                     ->required()
                     ->maxLength(255),
-                Forms\Components\Select::make('category_id')
+                Select::make('category_id')
                     ->label(__('quotes.form_category'))
                     ->required()
                     ->native(false)
                     ->preload()
                     ->relationship('category', 'name')
                     ->createOptionForm([
-                        Forms\Components\TextInput::make('name')
+                        TextInput::make('name')
                             ->autofocus()
                             ->required()
                             ->label(__('quotes.category_singular')),
-                        Forms\Components\Select::make('locale')
+                        Select::make('locale')
                             ->label('Lingua')
-                            ->options(['it' => 'Italiano', 'en' => 'English'])
+                            ->options(config('freeclock.locales'))
                             ->default('it')
                             ->required(),
                     ]),
@@ -69,47 +79,47 @@ class QuoteResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('quote')
+                TextColumn::make('quote')
                     ->label(__('quotes.single'))
                     ->searchable(),
-                Tables\Columns\TextColumn::make('category.name')
+                TextColumn::make('category.name')
                     ->label(__('quotes.form_category'))
                     ->sortable(),
-                Tables\Columns\TextColumn::make('category.locale')
+                TextColumn::make('category.locale')
                     ->label('Lingua')
                     ->badge()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->label(__('quotes.created_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
+                TextColumn::make('updated_at')
                     ->label(__('quotes.updated_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('category')
+                SelectFilter::make('category')
                     ->label(__('quotes.form_categories'))
                     ->multiple()
                     ->preload()
                     ->relationship('category', 'name'),
-                Tables\Filters\SelectFilter::make('locale')
+                SelectFilter::make('locale')
                     ->label('Lingua')
-                    ->options(['it' => 'Italiano', 'en' => 'English'])
+                    ->options(config('freeclock.locales'))
                     ->query(fn (Builder $query, array $data) =>
                         $data['value'] ? $query->whereHas('category', fn ($q) => $q->where('locale', $data['value'])) : $query
                     ),
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+            ->recordActions([
+                EditAction::make(),
+                DeleteAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -117,7 +127,7 @@ class QuoteResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ManageQuotes::route('/'),
+            'index' => ManageQuotes::route('/'),
         ];
     }
 }

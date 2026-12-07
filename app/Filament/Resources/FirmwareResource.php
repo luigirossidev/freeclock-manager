@@ -2,11 +2,23 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\RichEditor;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Actions\EditAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use App\Filament\Resources\FirmwareResource\Pages\ListFirmware;
+use App\Filament\Resources\FirmwareResource\Pages\CreateFirmware;
+use App\Filament\Resources\FirmwareResource\Pages\EditFirmware;
 use App\Filament\Resources\FirmwareResource\Pages;
 use App\Filament\Resources\FirmwareResource\RelationManagers;
 use App\Models\Firmware;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -17,7 +29,7 @@ class FirmwareResource extends Resource
 {
     protected static ?string $model = Firmware::class;
 
-    protected static ?string $navigationIcon = 'heroicon-c-cube';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-c-cube';
 
     public static function getNavigationLabel(): string
     {
@@ -32,32 +44,33 @@ class FirmwareResource extends Resource
         return __('firmware.plural');
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\TextInput::make('name')
+        return $schema
+            ->components([
+                TextInput::make('name')
                     ->label(__('firmware.name'))
                     ->required()
                     ->maxLength(255)
                     ->translatableTabs(),
-                Forms\Components\TextInput::make('device_code')
+                TextInput::make('device_code')
                     ->label(__('firmware.device_code'))
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('version')
+                TextInput::make('version')
                     ->label(__('firmware.version'))
                     ->required()
                     ->numeric(),
-                Forms\Components\FileUpload::make('bin_file')
+                FileUpload::make('bin_file')
+                    ->disk('public')
                     ->label(__('firmware.bin_file'))
                     ->required()
                     ->downloadable()
                 ,
-                Forms\Components\Toggle::make('is_active')
+                Toggle::make('is_active')
                     ->label(__('firmware.is_active'))
                     ->required(),
-                Forms\Components\RichEditor::make('notes')
+                RichEditor::make('notes')
                     ->label(__('firmware.notes'))
                     ->disableToolbarButtons([
                         'attachFiles',
@@ -75,25 +88,25 @@ class FirmwareResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')
+                TextColumn::make('name')
                     ->label(__('firmware.name'))
                     ->searchable(),
-                Tables\Columns\TextColumn::make('device_code')
+                TextColumn::make('device_code')
                     ->label(__('firmware.device_code'))
                     ->searchable(),
-                Tables\Columns\TextColumn::make('version')
+                TextColumn::make('version')
                     ->label(__('firmware.version'))
                     ->numeric()
                     ->sortable(),
-                Tables\Columns\IconColumn::make('is_active')
+                IconColumn::make('is_active')
                     ->label(__('firmware.is_active'))
                     ->boolean(),
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->label(__('firmware.created_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
+                TextColumn::make('updated_at')
                     ->label(__('firmware.updated_at'))
                     ->dateTime()
                     ->sortable()
@@ -102,12 +115,12 @@ class FirmwareResource extends Resource
             ->filters([
                 //
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
+            ->recordActions([
+                EditAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -122,9 +135,9 @@ class FirmwareResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListFirmware::route('/'),
-            'create' => Pages\CreateFirmware::route('/create'),
-            'edit' => Pages\EditFirmware::route('/{record}/edit'),
+            'index' => ListFirmware::route('/'),
+            'create' => CreateFirmware::route('/create'),
+            'edit' => EditFirmware::route('/{record}/edit'),
         ];
     }
 }

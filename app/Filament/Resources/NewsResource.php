@@ -2,10 +2,23 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\RichEditor;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
+use Filament\Actions\EditAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use App\Filament\Resources\NewsResource\Pages\ListNews;
+use App\Filament\Resources\NewsResource\Pages\CreateNews;
+use App\Filament\Resources\NewsResource\Pages\EditNews;
 use App\Filament\Resources\NewsResource\Pages;
 use App\Models\News;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -14,7 +27,7 @@ class NewsResource extends Resource
 {
     protected static ?string $model = News::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-newspaper';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-newspaper';
 
     public static function getNavigationLabel(): string
     {
@@ -31,19 +44,20 @@ class NewsResource extends Resource
         return __('news.plural');
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\TextInput::make('title')
+        return $schema
+            ->components([
+                TextInput::make('title')
                     ->label(__('news.title'))
                     ->required()
                     ->maxLength(255)
                     ->translatableTabs(),
-                Forms\Components\DateTimePicker::make('published_at')
+                DateTimePicker::make('published_at')
                     ->label(__('news.published_at'))
                     ->helperText('Lascia vuoto per salvare come bozza'),
-                Forms\Components\FileUpload::make('image')
+                FileUpload::make('image')
+                    ->disk('public')
                     ->label(__('news.image'))
                     ->image()
                     ->imageEditor()
@@ -53,7 +67,7 @@ class NewsResource extends Resource
                     ->imageResizeUpscale(false)
                     ->directory('news')
                     ->columnSpanFull(),
-                Forms\Components\RichEditor::make('content')
+                RichEditor::make('content')
                     ->label(__('news.content'))
                     ->required()
                     ->disableToolbarButtons([
@@ -71,24 +85,25 @@ class NewsResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\ImageColumn::make('image')
+                ImageColumn::make('image')
+                    ->disk('public')
                     ->label(__('news.image'))
                     ->circular(),
-                Tables\Columns\TextColumn::make('title')
+                TextColumn::make('title')
                     ->label(__('news.title'))
                     ->searchable()
                     ->limit(50),
-                Tables\Columns\TextColumn::make('published_at')
+                TextColumn::make('published_at')
                     ->label(__('news.published_at'))
                     ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->placeholder(__('news.draft')),
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->label(__('news.created_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
+                TextColumn::make('updated_at')
                     ->label(__('news.updated_at'))
                     ->dateTime()
                     ->sortable()
@@ -96,19 +111,19 @@ class NewsResource extends Resource
             ])
             ->defaultSort('published_at', 'desc')
             ->filters([
-                Tables\Filters\Filter::make('published')
+                Filter::make('published')
                     ->label(__('news.published'))
                     ->query(fn ($query) => $query->published()),
-                Tables\Filters\Filter::make('draft')
+                Filter::make('draft')
                     ->label(__('news.draft'))
                     ->query(fn ($query) => $query->whereNull('published_at')),
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
+            ->recordActions([
+                EditAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -123,9 +138,9 @@ class NewsResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListNews::route('/'),
-            'create' => Pages\CreateNews::route('/create'),
-            'edit' => Pages\EditNews::route('/{record}/edit'),
+            'index' => ListNews::route('/'),
+            'create' => CreateNews::route('/create'),
+            'edit' => EditNews::route('/{record}/edit'),
         ];
     }
 }

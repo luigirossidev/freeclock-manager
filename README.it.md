@@ -41,7 +41,7 @@ dell'app mobile... ma può essere utilizzato anche standalone per i propri proge
 - 🗂️ Tab traduzione nel pannello admin (Filament Translatable Tabs)
 - 🔗 API con supporto parametro lingua (italiana di default)
 
-### 🛡️ Pannello Admin (Filament v3)
+### 🛡️ Pannello Admin (Filament v5)
 - 🔐 Login con restrizione dominio email configurabile
 - 🎨 Tema ambra con navigazione top
 - 📊 Widget dashboard con conteggio citazioni e indovinelli per lingua
@@ -97,8 +97,8 @@ dell'app mobile... ma può essere utilizzato anche standalone per i propri proge
 - 🪟 Stile glassmorphism con effetti blur
 
 ### ⚙️ Stack Tecnologico
-- 🐘 Laravel 11 + PHP 8.2+
-- 🧱 Filament v3
+- 🐘 Laravel 13 + PHP 8.3+
+- 🧱 Filament v5
 - 🗄️ SQLite (dev) / MySQL 8.0 (produzione)
 - 🐳 Laravel Sail (Docker) per lo sviluppo
 - 🐳 ServerSideUp (Docker) per il deploy

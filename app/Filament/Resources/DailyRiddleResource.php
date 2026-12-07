@@ -2,12 +2,21 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Select;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Actions\EditAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use App\Filament\Resources\DailyRiddleResource\Pages\ManageDailyRiddles;
 use App\Filament\Clusters\Riddles;
 use App\Filament\Resources\DailyRiddleResource\Pages;
 use App\Filament\Resources\DailyRiddleResource\RelationManagers;
 use App\Models\DailyRiddle;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -21,7 +30,7 @@ class DailyRiddleResource extends Resource
 
     protected static ?string $cluster = Riddles::class;
 
-    protected static ?string $navigationIcon = 'heroicon-c-calendar-days';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-c-calendar-days';
     protected static ?int $navigationSort = 3;
 
     public static function getNavigationLabel(): string
@@ -37,21 +46,21 @@ class DailyRiddleResource extends Resource
         return __('riddles.daily_plural');
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\DatePicker::make('day')
+        return $schema
+            ->components([
+                DatePicker::make('day')
                     ->label(__('riddles.form_day'))
                     ->required()
                     ->columnSpan(1),
-                Forms\Components\Select::make('locale')
+                Select::make('locale')
                     ->label('Lingua')
-                    ->options(['it' => 'Italiano', 'en' => 'English'])
+                    ->options(config('freeclock.locales'))
                     ->default('it')
                     ->required()
                     ->columnSpan(1),
-                Forms\Components\Select::make('riddle_id')
+                Select::make('riddle_id')
                     ->label(__('riddles.single'))
                     ->native(false)
                     ->required()
@@ -65,23 +74,23 @@ class DailyRiddleResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('day')
+                TextColumn::make('day')
                     ->label(__('riddles.form_day'))
                     ->date("l d/m/Y")
                     ->sortable(),
-                Tables\Columns\TextColumn::make('locale')
+                TextColumn::make('locale')
                     ->label('Lingua')
                     ->badge()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('riddle.riddle')
+                TextColumn::make('riddle.riddle')
                     ->label(__('riddles.single'))
                     ->searchable(),
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->label(__('riddles.created_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
+                TextColumn::make('updated_at')
                     ->label(__('riddles.updated_at'))
                     ->dateTime()
                     ->sortable()
@@ -91,17 +100,17 @@ class DailyRiddleResource extends Resource
                 DateRangeFilter::make('day')
                     ->label(__('riddles.form_day'))
                     ->withIndicator(),
-                Tables\Filters\SelectFilter::make('locale')
+                SelectFilter::make('locale')
                     ->label('Lingua')
-                    ->options(['it' => 'Italiano', 'en' => 'English']),
+                    ->options(config('freeclock.locales')),
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+            ->recordActions([
+                EditAction::make(),
+                DeleteAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -109,7 +118,7 @@ class DailyRiddleResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ManageDailyRiddles::route('/'),
+            'index' => ManageDailyRiddles::route('/'),
         ];
     }
 }

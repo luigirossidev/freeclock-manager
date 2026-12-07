@@ -2,12 +2,21 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Select;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Actions\EditAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use App\Filament\Resources\DailyQuoteResource\Pages\ManageDailyQuotes;
 use App\Filament\Clusters\Quotes;
 use App\Filament\Resources\DailyQuoteResource\Pages;
 use App\Filament\Resources\DailyQuoteResource\RelationManagers;
 use App\Models\DailyQuote;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -21,7 +30,7 @@ class DailyQuoteResource extends Resource
 
     protected static ?string $cluster = Quotes::class;
 
-    protected static ?string $navigationIcon = 'heroicon-c-calendar-days';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-c-calendar-days';
     protected static ?int $navigationSort = 3;
 
     public static function getNavigationLabel(): string
@@ -40,21 +49,21 @@ class DailyQuoteResource extends Resource
 
 
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\DatePicker::make('day')
+        return $schema
+            ->components([
+                DatePicker::make('day')
                     ->label(__('quotes.form_day'))
                     ->required()
                     ->columnSpan(1),
-                Forms\Components\Select::make('locale')
+                Select::make('locale')
                     ->label('Lingua')
-                    ->options(['it' => 'Italiano', 'en' => 'English'])
+                    ->options(config('freeclock.locales'))
                     ->default('it')
                     ->required()
                     ->columnSpan(1),
-                Forms\Components\Select::make('quote_id')
+                Select::make('quote_id')
                     ->label(__('quotes.single'))
                     ->native(false)
                     ->required()
@@ -68,23 +77,23 @@ class DailyQuoteResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('day')
+                TextColumn::make('day')
                     ->label(__('quotes.form_day'))
                     ->date("l d/m/Y")
                     ->sortable(),
-                Tables\Columns\TextColumn::make('locale')
+                TextColumn::make('locale')
                     ->label('Lingua')
                     ->badge()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('quote.quote')
+                TextColumn::make('quote.quote')
                     ->label(__('quotes.single'))
                     ->searchable(),
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->label(__('quotes.created_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
+                TextColumn::make('updated_at')
                     ->label(__('quotes.updated_at'))
                     ->dateTime()
                     ->sortable()
@@ -94,17 +103,17 @@ class DailyQuoteResource extends Resource
                 DateRangeFilter::make('day')
                     ->label(__('quotes.form_day'))
                     ->withIndicator(),
-                Tables\Filters\SelectFilter::make('locale')
+                SelectFilter::make('locale')
                     ->label('Lingua')
-                    ->options(['it' => 'Italiano', 'en' => 'English']),
+                    ->options(config('freeclock.locales')),
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+            ->recordActions([
+                EditAction::make(),
+                DeleteAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -112,7 +121,7 @@ class DailyQuoteResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ManageDailyQuotes::route('/'),
+            'index' => ManageDailyQuotes::route('/'),
         ];
     }
 }

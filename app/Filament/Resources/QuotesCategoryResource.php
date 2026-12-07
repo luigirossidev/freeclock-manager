@@ -2,12 +2,21 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Select;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Actions\EditAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use App\Filament\Resources\QuotesCategoryResource\Pages\ManageQuotesCategories;
 use App\Filament\Clusters\Quotes;
 use App\Filament\Resources\QuotesCategoryResource\Pages;
 use App\Filament\Resources\QuotesCategoryResource\RelationManagers;
 use App\Models\QuotesCategory;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -20,7 +29,7 @@ class QuotesCategoryResource extends Resource
 
     protected static ?string $cluster = Quotes::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?int $navigationSort = 2;
 
     public static function getNavigationLabel(): string
@@ -36,17 +45,17 @@ class QuotesCategoryResource extends Resource
         return __('quotes.category_plural');
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\TextInput::make('name')
+        return $schema
+            ->components([
+                TextInput::make('name')
                     ->label(__('quotes.category_singular'))
                     ->required()
                     ->maxLength(255),
-                Forms\Components\Select::make('locale')
+                Select::make('locale')
                     ->label('Lingua')
-                    ->options(['it' => 'Italiano', 'en' => 'English'])
+                    ->options(config('freeclock.locales'))
                     ->default('it')
                     ->required(),
             ]);
@@ -56,36 +65,36 @@ class QuotesCategoryResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')
+                TextColumn::make('name')
                     ->label(__('quotes.category_singular'))
                     ->searchable(),
-                Tables\Columns\TextColumn::make('locale')
+                TextColumn::make('locale')
                     ->label('Lingua')
                     ->badge()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->label(__('quotes.created_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
+                TextColumn::make('updated_at')
                     ->label(__('quotes.updated_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('locale')
+                SelectFilter::make('locale')
                     ->label('Lingua')
-                    ->options(['it' => 'Italiano', 'en' => 'English']),
+                    ->options(config('freeclock.locales')),
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+            ->recordActions([
+                EditAction::make(),
+                DeleteAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -93,7 +102,7 @@ class QuotesCategoryResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ManageQuotesCategories::route('/'),
+            'index' => ManageQuotesCategories::route('/'),
         ];
     }
 }

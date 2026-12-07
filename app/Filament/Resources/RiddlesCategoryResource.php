@@ -2,12 +2,21 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Select;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Actions\EditAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use App\Filament\Resources\RiddlesCategoryResource\Pages\ManageRiddlesCategories;
 use App\Filament\Clusters\Riddles;
 use App\Filament\Resources\RiddlesCategoryResource\Pages;
 use App\Filament\Resources\RiddlesCategoryResource\RelationManagers;
 use App\Models\RiddlesCategory;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -35,19 +44,19 @@ class RiddlesCategoryResource extends Resource
         return __('riddles.category_plural');
     }
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\TextInput::make('name')
+        return $schema
+            ->components([
+                TextInput::make('name')
                     ->label(__('riddles.category_singular'))
                     ->required()
                     ->maxLength(255),
-                Forms\Components\Select::make('locale')
+                Select::make('locale')
                     ->label('Lingua')
-                    ->options(['it' => 'Italiano', 'en' => 'English'])
+                    ->options(config('freeclock.locales'))
                     ->default('it')
                     ->required(),
             ]);
@@ -57,36 +66,36 @@ class RiddlesCategoryResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')
+                TextColumn::make('name')
                     ->label(__('riddles.category_singular'))
                     ->searchable(),
-                Tables\Columns\TextColumn::make('locale')
+                TextColumn::make('locale')
                     ->label('Lingua')
                     ->badge()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->label(__('riddles.created_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
+                TextColumn::make('updated_at')
                     ->label(__('riddles.updated_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('locale')
+                SelectFilter::make('locale')
                     ->label('Lingua')
-                    ->options(['it' => 'Italiano', 'en' => 'English']),
+                    ->options(config('freeclock.locales')),
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+            ->recordActions([
+                EditAction::make(),
+                DeleteAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -94,7 +103,7 @@ class RiddlesCategoryResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ManageRiddlesCategories::route('/'),
+            'index' => ManageRiddlesCategories::route('/'),
         ];
     }
 }

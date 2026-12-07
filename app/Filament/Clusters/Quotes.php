@@ -6,7 +6,7 @@ use Filament\Clusters\Cluster;
 
 class Quotes extends Cluster
 {
-    protected static ?string $navigationIcon = 'heroicon-c-chat-bubble-bottom-center-text';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-c-chat-bubble-bottom-center-text';
 
     public static function getNavigationLabel(): string
     {

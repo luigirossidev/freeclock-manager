@@ -26,4 +26,19 @@ return [
 
     'project_url' => env('PROJECT_URL', 'https://github.com/Matese-Makers/FreeClock'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Supported locales
+    |--------------------------------------------------------------------------
+    |
+    | Languages available for quotes, riddles, firmware and news.
+    | The first one is the default.
+    |
+    */
+
+    'locales' => [
+        'it' => 'Italiano',
+        'en' => 'English',
+    ],
+
 ];

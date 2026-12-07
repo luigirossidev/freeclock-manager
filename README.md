@@ -37,7 +37,7 @@ It is used for the **FreeClock project**, where it handles both OTA device updat
 - 🗂️ Translation tabs in admin panel (Filament Translatable Tabs)
 - 🔗 API with language parameter support (Italian by default)
 
-### 🛡️ Admin Panel (Filament v3)
+### 🛡️ Admin Panel (Filament v5)
 - 🔐 Login with configurable email domain restriction
 - 🎨 Amber theme with top navigation
 - 📊 Dashboard widgets with quote and riddle count by language
@@ -93,8 +93,8 @@ It is used for the **FreeClock project**, where it handles both OTA device updat
 - 🪟 Glassmorphism style with blur effects
 
 ### ⚙️ Tech Stack
-- 🐘 Laravel 11 + PHP 8.2+
-- 🧱 Filament v3
+- 🐘 Laravel 13 + PHP 8.3+
+- 🧱 Filament v5
 - 🗄️ SQLite (dev) / MySQL 8.0 (production)
 - 🐳 Laravel Sail (Docker) for development
 - 🐳 ServerSideUp (Docker) for deployment
