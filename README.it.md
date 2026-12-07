@@ -98,7 +98,7 @@ dell'app mobile... ma può essere utilizzato anche standalone per i propri proge
 - 🪟 Stile glassmorphism con effetti blur
 
 ### ⚙️ Stack Tecnologico
-- 🐘 Laravel 13 + PHP 8.3+
+- 🐘 Laravel 13 + PHP 8.4+
 - 🧱 Filament v5
 - 🗄️ SQLite (dev) / MySQL 8.0 (produzione)
 - 🐳 Laravel Sail (Docker) per lo sviluppo

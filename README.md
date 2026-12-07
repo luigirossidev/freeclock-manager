@@ -94,7 +94,7 @@ It is used for the **FreeClock project**, where it handles both OTA device updat
 - 🪟 Glassmorphism style with blur effects
 
 ### ⚙️ Tech Stack
-- 🐘 Laravel 13 + PHP 8.3+
+- 🐘 Laravel 13 + PHP 8.4+
 - 🧱 Filament v5
 - 🗄️ SQLite (dev) / MySQL 8.0 (production)
 - 🐳 Laravel Sail (Docker) for development
