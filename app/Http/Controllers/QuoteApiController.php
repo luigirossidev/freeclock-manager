@@ -6,12 +6,16 @@ use App\Http\Resources\DailyQuoteApiResource;
 use App\Models\DailyQuote;
 use App\Models\Quote;
 use Carbon\Carbon;
+use App\Support\Locales;
 use Illuminate\Http\Request;
 
 class QuoteApiController extends Controller
 {
-    public function dailyQuote(string $lang = 'it')
+    public function dailyQuote(?string $lang = null)
     {
+        // Lingua non supportata o senza contenuti: si usa la lingua di default (italiano)
+        $lang = Locales::resolve($lang, fn (string $l) => Quote::whereHas('category', fn ($q) => $q->where('locale', $l))->exists());
+
         $today = Carbon::now();
 
         $quoteOfTheDay = DailyQuote::whereDate('day', $today->format('Y-m-d'))

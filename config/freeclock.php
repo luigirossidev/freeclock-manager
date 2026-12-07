@@ -39,6 +39,7 @@ return [
     'locales' => [
         'it' => 'Italiano',
         'en' => 'English',
+        'es' => 'Español',
     ],
 
 ];

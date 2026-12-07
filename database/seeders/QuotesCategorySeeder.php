@@ -15,6 +15,7 @@ class QuotesCategorySeeder extends Seeder
         $categories = [
             ['name' => 'Motivazionale', 'locale' => 'it'],
             ['name' => 'Motivational', 'locale' => 'en'],
+            ['name' => 'Motivacional', 'locale' => 'es'],
         ];
 
         foreach ($categories as $category) {

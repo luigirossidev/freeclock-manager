@@ -1,0 +1,758 @@
+[
+    {
+        "riddle": "Cuando está fresco, está caliente. ¿Qué es?",
+        "answer": "El pan."
+    },
+    {
+        "riddle": "Se desnuda cuando hace frío. ¿Qué es?",
+        "answer": "El árbol."
+    },
+    {
+        "riddle": "Cuanto más hay, menos ves. ¿Qué es?",
+        "answer": "La oscuridad."
+    },
+    {
+        "riddle": "Cuando baila, se cae. ¿Qué es?",
+        "answer": "El diente."
+    },
+    {
+        "riddle": "Es tan grande como un rascacielos, pero infinitamente más ligera. ¿Qué es?",
+        "answer": "Su sombra."
+    },
+    {
+        "riddle": "Si no está bien cerrado, gotea. ¿Qué es?",
+        "answer": "El grifo."
+    },
+    {
+        "riddle": "Una vez descubierto, deja de existir. ¿Qué es?",
+        "answer": "Un secreto."
+    },
+    {
+        "riddle": "¿Cuál era la isla más grande del mundo antes de que se descubriera Australia?",
+        "answer": "Australia. Aunque no se hubiera descubierto, ya era la más grande."
+    },
+    {
+        "riddle": "Tengo algo en el bolsillo, pero el bolsillo está vacío. ¿Qué es?",
+        "answer": "Un agujero."
+    },
+    {
+        "riddle": "Sin cabeza soy más alta, con la cabeza soy más baja. ¿Quién soy?",
+        "answer": "La almohada."
+    },
+    {
+        "riddle": "Se puede coger, pero no se puede lanzar. ¿Qué es?",
+        "answer": "El resfriado."
+    },
+    {
+        "riddle": "¿Qué emperador llevaba la corona más grande?",
+        "answer": "El que tenía la cabeza más grande."
+    },
+    {
+        "riddle": "Valgo más que una palabra; quien me nombra, me rompe. ¿Quién soy?",
+        "answer": "El silencio."
+    },
+    {
+        "riddle": "Estoy en la carretera, tengo boca pero no como, y los coches entran en mí. ¿Quién soy?",
+        "answer": "El túnel."
+    },
+    {
+        "riddle": "Si estás encima de mí parezco quieta, pero si te alejas me ves girar como una peonza. ¿Quién soy?",
+        "answer": "La Tierra."
+    },
+    {
+        "riddle": "Se mueve por el aire pero no es un pájaro, vive en el agua pero no es un pez. ¿Quién es?",
+        "answer": "La rana."
+    },
+    {
+        "riddle": "Se puede hacer entre dos hombres, entre un hombre y una mujer, pero no entre dos mujeres. ¿Qué es?",
+        "answer": "La confesión."
+    },
+    {
+        "riddle": "Se la saluda cuando se iza. ¿Qué es?",
+        "answer": "La bandera."
+    },
+    {
+        "riddle": "Cuando él pasa, te tienes que quitar el sombrero. ¿Quién es?",
+        "answer": "El peine."
+    },
+    {
+        "riddle": "No hace preguntas, pero espera una respuesta. ¿Qué es?",
+        "answer": "El teléfono."
+    },
+    {
+        "riddle": "¿Qué sirve para sentarse, para dormir y para lavarse los dientes?",
+        "answer": "Una silla, una cama y un cepillo. ¿Por qué buscar una sola cosa?"
+    },
+    {
+        "riddle": "Siempre cae de las nubes. ¿Qué es?",
+        "answer": "La lluvia."
+    },
+    {
+        "riddle": "Existe desde hace millones de años, pero es nueva cada mes. ¿Qué es?",
+        "answer": "La luna."
+    },
+    {
+        "riddle": "Tiene cuello, pero no cabeza. ¿Qué es?",
+        "answer": "La botella."
+    },
+    {
+        "riddle": "Tiene la vida colgando de un hilo y trabaja por un puñado de moscas. ¿Quién es?",
+        "answer": "La araña."
+    },
+    {
+        "riddle": "Tiene brazos pero no manos, tiene cuello pero no cabeza. ¿Quién soy?",
+        "answer": "La camisa."
+    },
+    {
+        "riddle": "Tiene cola, pero no puede moverla en absoluto. ¿Quién es?",
+        "answer": "El piano."
+    },
+    {
+        "riddle": "Tengo muchos anillos, pero nunca me he casado. ¿Quién soy?",
+        "answer": "Una cadena."
+    },
+    {
+        "riddle": "Tiene raíz, pero no es una planta. ¿Qué es?",
+        "answer": "El diente."
+    },
+    {
+        "riddle": "Tiene bolsa, pero ninguna prenda de ropa. ¿Quién es?",
+        "answer": "El canguro."
+    },
+    {
+        "riddle": "¿Dónde va el jueves antes que el miércoles?",
+        "answer": "En el diccionario."
+    },
+    {
+        "riddle": "Tengo cara pero no cuerpo, tengo cruz pero no brazos. ¿Quién soy?",
+        "answer": "La moneda."
+    },
+    {
+        "riddle": "Tiene dientes, pero no muerde. ¿Qué es?",
+        "answer": "El peine."
+    },
+    {
+        "riddle": "Fue mañana y será ayer. ¿Quién es?",
+        "answer": "El hoy."
+    },
+    {
+        "riddle": "Tiene lecho, pero no duerme en él. ¿Qué es?",
+        "answer": "El río."
+    },
+    {
+        "riddle": "Si dices su nombre, desaparece. ¿Qué es?",
+        "answer": "El silencio."
+    },
+    {
+        "riddle": "Cuando baja, aumenta. ¿Qué es?",
+        "answer": "La niebla."
+    },
+    {
+        "riddle": "De noche vienen sin que nadie las llame y de día se van sin que nadie las robe. ¿Qué son?",
+        "answer": "Las estrellas."
+    },
+    {
+        "riddle": "Existo mientras tienes vida, pero si me pierdes, se acabó. ¿Quién soy?",
+        "answer": "La esperanza."
+    },
+    {
+        "riddle": "Tiene garganta, pero no tiene cabeza. ¿Quién es?",
+        "answer": "El pie."
+    },
+    {
+        "riddle": "En medio del prado dan color; en casa, en un bonito jarrón, dan buen olor. ¿Quiénes son?",
+        "answer": "Las flores."
+    },
+    {
+        "riddle": "Las esperamos con impaciencia y, cuando llegan, nos vamos. ¿Qué son?",
+        "answer": "Las vacaciones."
+    },
+    {
+        "riddle": "La puedes ver, pero no la puedes tocar. ¿Qué es?",
+        "answer": "La sombra."
+    },
+    {
+        "riddle": "Es inútil discutir: siempre tengo la última palabra. ¿Quién soy?",
+        "answer": "El eco."
+    },
+    {
+        "riddle": "¿Qué ciudad italiana tiene tres caras?",
+        "answer": "Treviso (en italiano, «tre visi» significa «tres caras»)."
+    },
+    {
+        "riddle": "La tiras al suelo y no se rompe; la tiras al agua y se rompe. ¿Qué es?",
+        "answer": "El papel."
+    },
+    {
+        "riddle": "La recibes cuando la das. ¿Qué es?",
+        "answer": "La mano."
+    },
+    {
+        "riddle": "Es una estrella, pero no brilla. ¿Qué es?",
+        "answer": "La estrella de mar."
+    },
+    {
+        "riddle": "Sabe muchas cosas pero no sabe hablar; tiene muchas hojas pero no es un árbol. ¿Qué es?",
+        "answer": "El libro."
+    },
+    {
+        "riddle": "Quien nace con ella tiene suerte. ¿Qué es?",
+        "answer": "La estrella."
+    },
+    {
+        "riddle": "En una rama hay diez pajaritos. Un cazador dispara y alcanza a uno. ¿Cuántos pajaritos quedan en la rama?",
+        "answer": "Ninguno, porque los nueve restantes salen volando."
+    },
+    {
+        "riddle": "Contiene azúcar, pero no es dulce. ¿Qué es?",
+        "answer": "El azucarero."
+    },
+    {
+        "riddle": "Canta cuando todos duermen. ¿Quién es?",
+        "answer": "El gallo."
+    },
+    {
+        "riddle": "Cuanto más negra, más limpia está. ¿Qué es?",
+        "answer": "La pizarra."
+    },
+    {
+        "riddle": "Cuando uno llega, el otro se va. ¿Quiénes somos?",
+        "answer": "Los días."
+    },
+    {
+        "riddle": "Nazco grande y muero pequeña. ¿Quién soy?",
+        "answer": "La vela."
+    },
+    {
+        "riddle": "No existe cruda, solo quemada, pero no se come. ¿Qué es?",
+        "answer": "La ceniza."
+    },
+    {
+        "riddle": "No tienen agujas, pero hacen ruido al pasar las horas. ¿Qué son?",
+        "answer": "Las campanas."
+    },
+    {
+        "riddle": "No tienen carne, ni plumas, ni pelo, ni huesos, y sin embargo tienen dedos. ¿Qué son?",
+        "answer": "Los guantes."
+    },
+    {
+        "riddle": "No le pica, pero lo rallan. ¿Quién es?",
+        "answer": "El queso."
+    },
+    {
+        "riddle": "No peso nada, pero me puedes ver. ¿Quién soy?",
+        "answer": "Un agujero."
+    },
+    {
+        "riddle": "No puedo oír ni hablar, pero siempre digo la verdad. ¿Quién soy?",
+        "answer": "El espejo."
+    },
+    {
+        "riddle": "No se despliega si no hay viento. ¿Qué es?",
+        "answer": "La vela del barco."
+    },
+    {
+        "riddle": "No se ve ni se toca, pero siempre sale de la boca. ¿Qué es?",
+        "answer": "La palabra."
+    },
+    {
+        "riddle": "No soy un pájaro y no sé piar, pero si muevo la cola puedo volar. ¿Quién soy?",
+        "answer": "La cometa."
+    },
+    {
+        "riddle": "El ratón se come el queso y el gato se come el ratón. ¿Quién queda?",
+        "answer": "El gato."
+    },
+    {
+        "riddle": "¿Qué animal sobrevivió aun quedándose fuera del arca de Noé?",
+        "answer": "El pez."
+    },
+    {
+        "riddle": "Ve bien incluso sin mirar, tanto de día como de noche. ¿Quién es?",
+        "answer": "El murciélago."
+    },
+    {
+        "riddle": "Atraviesa un cristal sin romperlo. ¿Qué es?",
+        "answer": "La luz."
+    },
+    {
+        "riddle": "Tiene dos alas, pero no es un pájaro. ¿Qué es?",
+        "answer": "El avión."
+    },
+    {
+        "riddle": "Estoy delante de ti, pero nunca me ves. ¿Quién soy?",
+        "answer": "El porvenir."
+    },
+    {
+        "riddle": "Solo entra si le das vueltas a la cabeza. ¿Qué es?",
+        "answer": "El tornillo."
+    },
+    {
+        "riddle": "Si mantienes los ojos cerrados, viene a visitarte. ¿Qué es?",
+        "answer": "El sueño."
+    },
+    {
+        "riddle": "Le quitas el vestido antes de comértelo. ¿Qué es?",
+        "answer": "El caramelo."
+    },
+    {
+        "riddle": "Puede estar cortado aunque nadie lo haya cortado. ¿Qué es?",
+        "answer": "El café."
+    },
+    {
+        "riddle": "Todos saben abrirlo, pero nadie sabe volver a cerrarlo. ¿Qué es?",
+        "answer": "El huevo."
+    },
+    {
+        "riddle": "Cuando estoy de pie, ellos están tumbados; cuando estoy tumbado, ellos están de pie. ¿Quiénes son?",
+        "answer": "Los pies."
+    },
+    {
+        "riddle": "Tiene cuatro patas, pero no puede caminar. ¿Qué es?",
+        "answer": "La mesa."
+    },
+    {
+        "riddle": "Mete sus dientes entre tus dientes. ¿Qué es?",
+        "answer": "El tenedor."
+    },
+    {
+        "riddle": "Está en todas partes, pero no puedes alcanzarlo. ¿Qué es?",
+        "answer": "El horizonte."
+    },
+    {
+        "riddle": "Está resguardada, pero siempre está mojada. ¿Qué es?",
+        "answer": "La lengua."
+    },
+    {
+        "riddle": "Es tuyo, pero los demás lo usan más que tú. ¿Qué es?",
+        "answer": "El nombre."
+    },
+    {
+        "riddle": "La echas cuando la tienes que usar y la recoges cuando ya no te sirve. ¿Qué es?",
+        "answer": "El ancla."
+    },
+    {
+        "riddle": "Es pequeña, de madera, y si la frotas se enciende. ¿Qué es?",
+        "answer": "La cerilla."
+    },
+    {
+        "riddle": "Oro parece, plata no es. ¿Qué es?",
+        "answer": "El plátano."
+    },
+    {
+        "riddle": "Cuando no está, esperamos que no llegue; pero cuando está, no queremos perderla... ¿Qué es?",
+        "answer": "La guerra."
+    },
+    {
+        "riddle": "Cuando se levanta no hace ningún ruido, pero despierta a todos. ¿Quién es?",
+        "answer": "El Sol."
+    },
+    {
+        "riddle": "Cada vez que salta, se agacha. ¿Quién es?",
+        "answer": "El jinete."
+    },
+    {
+        "riddle": "No son hombres ni mujeres, pero llevan pantalones y también faldas. ¿Qué son?",
+        "answer": "Las perchas."
+    },
+    {
+        "riddle": "No es agua de mar ni de fuente, no está en el cielo, sino solo en la frente. ¿Qué es?",
+        "answer": "El sudor."
+    },
+    {
+        "riddle": "Pasa la vida entre rosas y flores, mil perfumes y mil colores. ¿Quién es?",
+        "answer": "El jardinero."
+    },
+    {
+        "riddle": "De dos en dos, de cuatro en cuatro o de ocho en ocho corremos por las calles; toda la vida nos perseguimos, pero nunca nos alcanzamos. ¿Quiénes somos?",
+        "answer": "Las ruedas."
+    },
+    {
+        "riddle": "No me tengo de pie ni derecho; si me rompes, estoy frito. ¿Quién soy?",
+        "answer": "El huevo."
+    },
+    {
+        "riddle": "¿Por qué los libros de matemáticas están siempre tristes?",
+        "answer": "Porque tienen muchos problemas."
+    },
+    {
+        "riddle": "¿Qué pesa más, medio pollo vivo o medio pollo muerto?",
+        "answer": "No existe medio pollo vivo."
+    },
+    {
+        "riddle": "Cuanto más envejeces, más luminosa se vuelve. ¿Qué es?",
+        "answer": "La tarta de cumpleaños."
+    },
+    {
+        "riddle": "Está en el rocío y también en la escarcha, pero falta en la lluvia. ¿Qué es?",
+        "answer": "La letra R."
+    },
+    {
+        "riddle": "Cuantos más pones, menos pesa. ¿Qué son?",
+        "answer": "Los agujeros."
+    },
+    {
+        "riddle": "Casi todos lo necesitan, lo piden y lo dan. Pero casi nadie lo sigue.",
+        "answer": "consejo"
+    },
+    {
+        "riddle": "Siempre sube, pero nunca baja. ¿Qué es?",
+        "answer": "edad"
+    },
+    {
+        "riddle": "Mueres sin mí, pero nunca me darás las gracias. Me atraviesas sin sentirme. Siempre presente, nunca visible.",
+        "answer": "aire"
+    },
+    {
+        "riddle": "Hoy está ahí para hacerte tropezar, mañana para torturarte. Pero también está ahí para aliviar el dolor cuando estás perdido en la pena y la tristeza.",
+        "answer": "alcohol"
+    },
+    {
+        "riddle": "Vuelo por el aire con pequeñas alas de plumas, buscando la vida y destruyéndolo todo.",
+        "answer": "flecha"
+    },
+    {
+        "riddle": "Un guerrero entre las flores lleva una espada afilada. La usa cuando debe, para defender su tesoro dorado.",
+        "answer": "abeja"
+    },
+    {
+        "riddle": "Miles acumulan oro en esta casa, pero ningún hombre la construyó. Innumerables lanzas la protegen, pero ningún hombre la vigila.",
+        "answer": "colmena"
+    },
+    {
+        "riddle": "Redonda como un botón, profunda como un pozo. Si quieres que hable, primero tienes que tirarme de la cola.",
+        "answer": "campana"
+    },
+    {
+        "riddle": "Recibes muchos, pero nunca suficientes. Después del último, tu vida terminará pronto. Tienes uno al año, y cuando el último se va, tu vida se desvanece.",
+        "answer": "cumpleaños"
+    },
+    {
+        "riddle": "Somos dos hermanos que cargamos grandes pesos. Todo el día amargamente aplastados. Y sin embargo os diré: estamos llenos todo el día y vacíos cuando nos vamos a descansar.",
+        "answer": "botas"
+    },
+    {
+        "riddle": "Ligero como una pluma, pero ningún hombre puede retenerme más de cinco minutos.",
+        "answer": "aliento"
+    },
+    {
+        "riddle": "Para cruzar el agua soy el camino; sobre el agua me encuentro. No la toco y, a decir verdad, ni nado ni me muevo.",
+        "answer": "puente"
+    },
+    {
+        "riddle": "Por toda la casa baila con su señora, y sin embargo siempre trabaja y nunca la corteja.",
+        "answer": "escoba"
+    },
+    {
+        "riddle": "Plano como una hoja, redondo como un anillo. Tiene dos ojos, pero no ve nada.",
+        "answer": "botón"
+    },
+    {
+        "riddle": "Me uses poco o mucho, me cambias cada mes.",
+        "answer": "calendario"
+    },
+    {
+        "riddle": "Tengo un solo ojo. Veo de cerca y de lejos. Guardo los momentos que amas y las cosas que te hacen llorar.",
+        "answer": "cámara de fotos"
+    },
+    {
+        "riddle": "Tiene trece corazones, pero ninguno late. ¿Qué es?",
+        "answer": "baraja de cartas"
+    },
+    {
+        "riddle": "Tengo patas pero no camino, un respaldo fuerte pero no trabajo, dos buenos brazos pero no agarro, un asiento pero nunca me siento.",
+        "answer": "silla"
+    },
+    {
+        "riddle": "Negro cuando lo compras, rojo cuando lo usas, blanco cuando has terminado. ¿Qué es?",
+        "answer": "carbón"
+    },
+    {
+        "riddle": "Llevo un vestido rojo, un palito en la mano y una piedra en la garganta.",
+        "answer": "cereza"
+    },
+    {
+        "riddle": "Una danza lenta y solemne de guerreros que amagan. Uno a uno caen, guerreros que se desmayan, treinta y dos sobre sesenta y cuatro.",
+        "answer": "ajedrez"
+    },
+    {
+        "riddle": "¿Qué es aquello que, si te dan una, tendrás dos o ninguna?",
+        "answer": "elección"
+    },
+    {
+        "riddle": "Tengo cara, pero ningún sentido. No me importa de verdad, porque el tiempo es lo esencial.",
+        "answer": "reloj"
+    },
+    {
+        "riddle": "Vuelo y sin embargo no tengo alas. Lloro y sin embargo no tengo ojos. La oscuridad me sigue. La luz de abajo nunca la veo.",
+        "answer": "nube"
+    },
+    {
+        "riddle": "Quien la hizo no la necesitaba. Quien la compró no la usó. Quien la usó no la quería.",
+        "answer": "ataúd"
+    },
+    {
+        "riddle": "Soy tan simple que solo sé señalar. Y sin embargo guío a los hombres por todo el mundo.",
+        "answer": "brújula"
+    },
+    {
+        "riddle": "Tiras el exterior y cocinas el interior. Luego te comes el exterior y tiras el interior. ¿Qué te has comido?",
+        "answer": "mazorca"
+    },
+    {
+        "riddle": "Algunos intentan esconderse, otros intentan engañarme. Pero el tiempo demostrará que siempre nos encontraremos. Por mucho que intentes adivinar mi nombre, te prometo que lo sabrás cuando vaya a buscarte.",
+        "answer": "muerte"
+    },
+    {
+        "riddle": "Excavo pequeñas cuevas y guardo en ellas oro y plata. Construyo puentes de plata y hago coronas de oro, las más pequeñas que se puedan imaginar. Tarde o temprano todos necesitan mi ayuda, y sin embargo muchos tienen miedo de dejarse ayudar.",
+        "answer": "dentista"
+    },
+    {
+        "riddle": "Una pequeña perla, como frágil cristal, ensartada en una brizna de hierba.",
+        "answer": "rocío"
+    },
+    {
+        "riddle": "¿Qué tiene seis caras y veintiún ojos?",
+        "answer": "dado"
+    },
+    {
+        "riddle": "Tiene manos pero no agarra. Tiene dientes pero no muerde. Tiene pies pero están fríos. Tiene ojos pero no ve.",
+        "answer": "muñeca"
+    },
+    {
+        "riddle": "Existo en el reino de lo verdadero y en el reino de lo falso, pero me vives mientras das vueltas y más vueltas.",
+        "answer": "sueño"
+    },
+    {
+        "riddle": "Contratan a gente para deshacerse de mí. A menudo me escondo debajo de tu cama. Con el tiempo, siempre vuelvo. Muérdeme y estás perdido.",
+        "answer": "polvo"
+    },
+    {
+        "riddle": "Una caja sin bisagras, sin cerradura y sin llave, y sin embargo dentro hay un tesoro dorado.",
+        "answer": "huevo"
+    },
+    {
+        "riddle": "Está en tu mano, pero no puedes sentirlo. Solo tú y el tiempo podéis revelarlo.",
+        "answer": "destino"
+    },
+    {
+        "riddle": "Te debilito en los peores momentos. Te mantengo a salvo, te mantengo bien. Hago sudar tus manos y helar tu corazón. Visito a los débiles, pero rara vez a los audaces.",
+        "answer": "miedo"
+    },
+    {
+        "riddle": "Gorgoteo y río y te salpico agua en la cara. No soy una dama y no llevo encajes.",
+        "answer": "fuente"
+    },
+    {
+        "riddle": "Pasa por todas las colinas y los valles. Muerde fuerte, pero nunca traga.",
+        "answer": "helada"
+    },
+    {
+        "riddle": "Nacido de la tierra, pero sin su fuerza. Moldeado por la llama, pero sin su poder.",
+        "answer": "vidrio"
+    },
+    {
+        "riddle": "Sin brida ni silla, a horcajadas cabalgo una cosa. Y aquellos a quienes cabalgo, gracias a mí, aunque casi ciegos, logran ver.",
+        "answer": "gafas"
+    },
+    {
+        "riddle": "Vuelvo locos a los hombres por amor a mí. Fácil de batir, nunca libre.",
+        "answer": "oro"
+    },
+    {
+        "riddle": "El sol los cocina, la mano los arranca, el pie los pisa y la boca los saborea.",
+        "answer": "uvas"
+    },
+    {
+        "riddle": "Tan frío, húmedo y oscuro es este lugar. Preferirías estar bien lejos, y sin embargo quien lo ocupa nunca se queja.",
+        "answer": "tumba"
+    },
+    {
+        "riddle": "¿Qué puedes meter en un barril para que pese menos?",
+        "answer": "agujero"
+    },
+    {
+        "riddle": "Tengo dos cuerpos, pero unidos en uno solo. Cuanto más quieto estoy, más rápido corro.",
+        "answer": "reloj de arena"
+    },
+    {
+        "riddle": "Una piedra preciosa, clara como un diamante. Búscala cuando el sol esté cerca del horizonte. Con su poder puedes caminar sobre el agua, pero intenta guardarla y en una hora desaparecerá.",
+        "answer": "hielo"
+    },
+    {
+        "riddle": "Lo que la fuerza y el poder no logran abrir, yo lo abro con un suave toque. Muchos se quedarían en la calle si yo no fuera un amigo a mano.",
+        "answer": "llave"
+    },
+    {
+        "riddle": "¿Qué pasa a través de una puerta pero nunca entra ni sale?",
+        "answer": "ojo de la cerradura"
+    },
+    {
+        "riddle": "Techo de hierro, paredes de cristal; arde y arde y nunca se cae.",
+        "answer": "farol"
+    },
+    {
+        "riddle": "¿Qué edificio tiene más historias que ningún otro?",
+        "answer": "biblioteca"
+    },
+    {
+        "riddle": "A veces soy piadosa y siempre estoy equivocada. Puedo romper un corazón y herir a los fuertes.",
+        "answer": "mentira"
+    },
+    {
+        "riddle": "¿Qué puede tocarte una sola vez y durarte toda la vida?",
+        "answer": "amor"
+    },
+    {
+        "riddle": "Herramienta del ladrón, juguete de la reina. Usada siempre para no ser vistos. Señal de alegría, señal de dolor.",
+        "answer": "máscara"
+    },
+    {
+        "riddle": "¿Qué puede devolver la vida a los muertos, hacernos llorar, hacernos reír, hacernos jóvenes? Nace en un instante y sin embargo dura toda la vida.",
+        "answer": "recuerdo"
+    },
+    {
+        "riddle": "Soy un dios, soy un planeta, mido el calor.",
+        "answer": "mercurio"
+    },
+    {
+        "riddle": "Tiene raíces que nadie ve, es más alta que los árboles. Sube y sube, y sin embargo nunca crece.",
+        "answer": "montaña"
+    },
+    {
+        "riddle": "Me escondo, pero mi cabeza se queda fuera.",
+        "answer": "clavo"
+    },
+    {
+        "riddle": "Somos ocho, avanzamos y retrocedemos para proteger a nuestro rey del ataque enemigo.",
+        "answer": "peones"
+    },
+    {
+        "riddle": "La criatura más extraña que puedas encontrar: tiene dos ojos delante y cien detrás.",
+        "answer": "pavo real"
+    },
+    {
+        "riddle": "Hermosa y redonda, brillo con luz pálida; crecida en la oscuridad, delicia de toda mujer.",
+        "answer": "perla"
+    },
+    {
+        "riddle": "Normalmente llevo un vestido amarillo. Normalmente tengo la cabeza oscura. Dejo marcas allá donde voy.",
+        "answer": "lápiz"
+    },
+    {
+        "riddle": "¿Qué hace mucho ruido cuando se cambia de ropa, se vuelve más grande pero pesa menos?",
+        "answer": "palomitas"
+    },
+    {
+        "riddle": "Ha casado a muchas mujeres, pero nunca se ha casado.",
+        "answer": "el cura"
+    },
+    {
+        "riddle": "Divido el uno en siete. Soy el círculo que pocos ven. Soy el sendero que se rompe y se entrega.",
+        "answer": "arcoíris"
+    },
+    {
+        "riddle": "Rómpelo y es mejor; enseguida queda fijado y se vuelve más difícil de romper de nuevo.",
+        "answer": "récord"
+    },
+    {
+        "riddle": "No puedes ver nada más cuando me miras a la cara. Te miraré a los ojos y nunca mentiré.",
+        "answer": "reflejo"
+    },
+    {
+        "riddle": "Corro entre las colinas, rodeo las montañas. Salto sobre los ríos y me arrastro por los bosques.",
+        "answer": "carretera"
+    },
+    {
+        "riddle": "¿Qué puede quemarte los ojos, picarte en la boca y aun así comerse?",
+        "answer": "sal"
+    },
+    {
+        "riddle": "Mis dientes son afilados, mi espalda es recta. Cortar cosas es mi destino.",
+        "answer": "sierra"
+    },
+    {
+        "riddle": "Peso en el vientre, árboles en la espalda. Viajo rápido a mi destino, pero no tengo pies.",
+        "answer": "barco"
+    },
+    {
+        "riddle": "El hermano de un mendigo se hizo a la mar y se ahogó. Pero el hombre que se ahogó no tenía hermanos. ¿Qué era el mendigo para el hombre que se ahogó?",
+        "answer": "hermana"
+    },
+    {
+        "riddle": "Si un hombre llevara mi carga, se rompería la espalda. No soy rico, pero dejo un rastro de plata.",
+        "answer": "caracol"
+    },
+    {
+        "riddle": "Lo usas entre la cabeza y los dedos de los pies. Cuanto más trabaja, más se adelgaza.",
+        "answer": "jabón"
+    },
+    {
+        "riddle": "No se me puede tocar, ver ni oír. Y sin embargo estoy en cada uno. Mi existencia siempre está en discusión.",
+        "answer": "alma"
+    },
+    {
+        "riddle": "Estoy llena de agujeros y, aun así, llena de agua.",
+        "answer": "esponja"
+    },
+    {
+        "riddle": "Un cascanueces en lo alto de un árbol.",
+        "answer": "ardilla"
+    },
+    {
+        "riddle": "¿Qué da la vuelta al mundo entero y se queda en una esquina?",
+        "answer": "sello"
+    },
+    {
+        "riddle": "Tienes que mantenerla. Perderla afectará a quienes tienes cerca, porque una vez que pierdas la tuya, pronto la perderán también los demás.",
+        "answer": "calma"
+    },
+    {
+        "riddle": "Las montañas se derrumbarán y los templos caerán. Y ningún hombre puede sobrevivir a su llamada infinita.",
+        "answer": "tiempo"
+    },
+    {
+        "riddle": "Nunca he sido, siempre estoy por venir. Nadie me ha visto nunca, ni me verá jamás.",
+        "answer": "mañana"
+    },
+    {
+        "riddle": "¿Qué se moja cuanto más seca?",
+        "answer": "toalla"
+    },
+    {
+        "riddle": "¿Quién rema rápido con cuatro remos, pero nunca sale de debajo de su techo?",
+        "answer": "tortuga"
+    },
+    {
+        "riddle": "¿Qué sube cuando baja la lluvia?",
+        "answer": "paraguas"
+    },
+    {
+        "riddle": "Corro alrededor de la ciudad, pero nunca me muevo.",
+        "answer": "muralla"
+    },
+    {
+        "riddle": "Brillante como los diamantes, estruendosa como el trueno, nunca quieta, una maravilla.",
+        "answer": "cascada"
+    },
+    {
+        "riddle": "La luna es mi padre, el mar es mi madre. Tengo un millón de hermanos. Muero cuando llego a tierra.",
+        "answer": "ola"
+    },
+    {
+        "riddle": "Sin voz grita, sin alas revolotea, sin dientes muerde, sin boca murmura.",
+        "answer": "viento"
+    },
+    {
+        "riddle": "Hay un invento antiquísimo, todavía usado en algunas partes del mundo, que permite ver a través de las paredes.",
+        "answer": "ventana"
+    },
+    {
+        "riddle": "¿Qué es lo que ningún hombre desea, pero ningún hombre quiere perder?",
+        "answer": "trabajo"
+    },
+    {
+        "riddle": "¿Qué tiene que estar en el horno pero no se puede cocer? Crece con el calor, pero huye de la luz del día.",
+        "answer": "levadura"
+    }
+]

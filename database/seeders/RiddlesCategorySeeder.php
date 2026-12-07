@@ -15,6 +15,7 @@ class RiddlesCategorySeeder extends Seeder
         $categories = [
             ['name' => 'Facili', 'locale' => 'it'],
             ['name' => 'Easy', 'locale' => 'en'],
+            ['name' => 'Fáciles', 'locale' => 'es'],
         ];
 
         foreach ($categories as $category) {

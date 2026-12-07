@@ -36,6 +36,7 @@ dell'app mobile... ma può essere utilizzato anche standalone per i propri proge
 ### 🌍 Supporto Multilingua
 - 🇮🇹 Italiano (lingua predefinita)
 - 🇬🇧 Inglese
+- 🇪🇸 Spagnolo
 - 🔄 Citazioni e indovinelli filtrati per lingua (colonna `locale` sulle categorie)
 - 🔄 Firmware e News traducibili tramite `spatie/laravel-translatable`
 - 🗂️ Tab traduzione nel pannello admin (Filament Translatable Tabs)

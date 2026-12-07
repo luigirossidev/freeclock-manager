@@ -32,6 +32,7 @@ It is used for the **FreeClock project**, where it handles both OTA device updat
 ### 🌍 Multilanguage Support
 - 🇮🇹 Italian (default language)
 - 🇬🇧 English
+- 🇪🇸 Spanish
 - 🔄 Quotes and riddles filtered by language (`locale` column on categories)
 - 🔄 Firmware and News translatable via `spatie/laravel-translatable`
 - 🗂️ Translation tabs in admin panel (Filament Translatable Tabs)

@@ -6,12 +6,16 @@ use App\Http\Resources\DailyRiddleApiResource;
 use App\Models\DailyRiddle;
 use App\Models\Riddle;
 use Carbon\Carbon;
+use App\Support\Locales;
 use Illuminate\Http\Request;
 
 class RiddleApiController extends Controller
 {
-    public function dailyRiddle(string $lang = 'it')
+    public function dailyRiddle(?string $lang = null)
     {
+        // Lingua non supportata o senza contenuti: si usa la lingua di default (italiano)
+        $lang = Locales::resolve($lang, fn (string $l) => Riddle::whereHas('category', fn ($q) => $q->where('locale', $l))->exists());
+
         $today = Carbon::now();
 
         $riddleOfTheDay = DailyRiddle::whereDate('day', $today->format('Y-m-d'))

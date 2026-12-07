@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Firmware;
+use App\Support\Locales;
 use Illuminate\Http\Request;
 
 class ApiFWController extends Controller
@@ -10,7 +11,7 @@ class ApiFWController extends Controller
     // Controlla la versione del firmware in base al device code, restituisce la versione più alta
     public function version(Request $request, $mobile = false)
     {
-        app()->setLocale($request->get('lang', 'it'));
+        app()->setLocale(Locales::resolve($request->get('lang')));
 
         // Controlla se il device code è presente
         if (!$request->has('device') || $request->device == null) {

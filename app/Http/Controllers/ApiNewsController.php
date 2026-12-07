@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\News;
+use App\Support\Locales;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -13,7 +14,7 @@ class ApiNewsController extends Controller
      */
     public function index(Request $request)
     {
-        app()->setLocale($request->get('lang', 'it'));
+        app()->setLocale(Locales::resolve($request->get('lang')));
 
         $perPage = $request->get('per_page', 10);
 
@@ -39,7 +40,7 @@ class ApiNewsController extends Controller
      */
     public function show(Request $request, $id)
     {
-        app()->setLocale($request->get('lang', 'it'));
+        app()->setLocale(Locales::resolve($request->get('lang')));
 
         $news = News::published()->find($id);
 

@@ -31,6 +31,8 @@ class DatabaseSeeder extends Seeder
             RiddleSeeder::class,
             QuoteEnSeeder::class,
             RiddleEnSeeder::class,
+            QuoteEsSeeder::class,
+            RiddleEsSeeder::class,
         ]);
     }
 }

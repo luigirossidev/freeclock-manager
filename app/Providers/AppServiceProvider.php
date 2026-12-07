@@ -5,6 +5,8 @@ namespace App\Providers;
 use AbdulmajeedJamaan\FilamentTranslatableTabs\TranslatableTabs;
 use Filament\Tables\Table;
 use Illuminate\Support\ServiceProvider;
+use Spatie\Translatable\Facades\Translatable;
+use App\Support\Locales;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,6 +23,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Campi traducibili (news, firmware): se manca la traduzione nella lingua richiesta
+        // si usa la lingua di default (italiano), poi qualsiasi traduzione disponibile.
+        Translatable::fallback(fallbackLocale: Locales::default(), fallbackAny: true);
+
         TranslatableTabs::configureUsing(function (TranslatableTabs $component) {
             $component
                 ->localesLabels(config('freeclock.locales'))
