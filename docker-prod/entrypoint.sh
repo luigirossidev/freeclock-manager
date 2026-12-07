@@ -17,6 +17,12 @@ if grep -qE '^APP_KEY=$' "$ENV_FILE" 2>/dev/null; then
     php /var/www/html/artisan optimize
 fi
 
+# Generate Passport (OAuth) keys for the MCP server: stored in the persistent storage volume
+if [ ! -f /var/www/html/storage/oauth-private.key ] || [ ! -f /var/www/html/storage/oauth-public.key ]; then
+    echo "🔐 Generating Passport OAuth keys for the MCP server..."
+    php /var/www/html/artisan passport:keys --force
+fi
+
 # Run seeders on first boot if FIRST_SEED=1
 FIRST_SEED=$(sed -n 's/^FIRST_SEED=//p' "$ENV_FILE" 2>/dev/null)
 SEED_MARKER="/var/www/html/database/data/.seeded"
