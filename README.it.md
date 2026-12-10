@@ -65,9 +65,10 @@ dell'app mobile... ma può essere utilizzato anche standalone per i propri proge
 - 🔎 Filtri per categoria e lingua
 
 ### 📡 Gestione Firmware
-- 📦 Upload e download file binari `.bin`
-- 🔢 Versionamento numerico per device code
-- ✅ Toggle attivo/inattivo per pubblicazione
+- 🧩 Un rilascio per versione: nome e note scritti una volta, con un file `.bin` per ogni device code
+- 🏷️ Anagrafica dei device code, selezionabili (o creabili al volo) dal form del rilascio
+- 📝 In bozza si salva anche senza file; per pubblicare serve almeno un `.bin`
+- 🔢 Ogni dispositivo riceve la versione pubblicata più alta che ha un file per il suo device code
 - 📝 Note di rilascio traducibili (IT/EN)
 - 🏷️ Nome firmware traducibile (IT/EN)
 

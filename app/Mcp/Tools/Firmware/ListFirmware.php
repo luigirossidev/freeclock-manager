@@ -3,8 +3,10 @@
 namespace App\Mcp\Tools\Firmware;
 
 use App\Mcp\Support\Presenter;
-use App\Models\Firmware;
+use App\Models\DeviceCode;
+use App\Models\FirmwareRelease;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
+use Illuminate\Database\Eloquent\Builder;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
@@ -12,7 +14,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[IsReadOnly]
-#[Description('Elenca l\'archivio firmware, ordinato per dispositivo e versione decrescente. Per ogni device_code i dispositivi ricevono via OTA la versione attiva più alta.')]
+#[Description('Elenca i rilasci firmware, per versione decrescente. Ogni rilascio ha un file .bin per ciascun device code supportato; per ogni device code i dispositivi ricevono via OTA il rilascio pubblicato con la versione più alta che ha un file per loro.')]
 class ListFirmware extends Tool
 {
     public function handle(Request $request): Response
@@ -24,10 +26,10 @@ class ListFirmware extends Tool
             'per_page' => ['sometimes', 'integer', 'min:1', 'max:50'],
         ]);
 
-        $query = Firmware::query()->orderBy('device_code')->orderByDesc('version');
+        $query = FirmwareRelease::query()->with('files.deviceCode')->orderByDesc('version');
 
         if (filled($data['device_code'] ?? null)) {
-            $query->where('device_code', $data['device_code']);
+            $query->whereHas('files.deviceCode', fn (Builder $deviceCodes) => $deviceCodes->where('code', $data['device_code']));
         }
 
         if (array_key_exists('active', $data)) {
@@ -40,16 +42,16 @@ class ListFirmware extends Tool
             'total' => $page->total(),
             'page' => $page->currentPage(),
             'last_page' => $page->lastPage(),
-            'device_codes' => Firmware::query()->distinct()->orderBy('device_code')->pluck('device_code')->all(),
-            'firmware' => $page->getCollection()->map(fn (Firmware $fw) => Presenter::firmware($fw))->all(),
+            'device_codes' => DeviceCode::query()->orderBy('code')->pluck('code')->all(),
+            'firmware' => $page->getCollection()->map(fn (FirmwareRelease $release) => Presenter::firmware($release))->all(),
         ]);
     }
 
     public function schema(JsonSchema $schema): array
     {
         return [
-            'device_code' => $schema->string()->description('Filtra per codice dispositivo.'),
-            'active' => $schema->boolean()->description('true = solo pubblicati, false = solo non pubblicati.'),
+            'device_code' => $schema->string()->description('Solo i rilasci con un file per questo codice dispositivo.'),
+            'active' => $schema->boolean()->description('true = solo pubblicati, false = solo bozze.'),
             'page' => $schema->integer()->min(1)->description('Pagina (default 1).'),
             'per_page' => $schema->integer()->min(1)->max(50)->description('Elementi per pagina (default 20, max 50).'),
         ];

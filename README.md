@@ -61,9 +61,10 @@ It is used for the **FreeClock project**, where it handles both OTA device updat
 - 🔎 Filters by category and language
 
 ### 📡 Firmware Management
-- 📦 Upload and download `.bin` binary files
-- 🔢 Numeric versioning by device code
-- ✅ Active/inactive toggle for publishing
+- 🧩 One release per version: name and notes written once, with a `.bin` file for each device code
+- 🏷️ Device code registry, selectable (or created on the fly) from the release form
+- 📝 Drafts can be saved without files; publishing requires at least one `.bin`
+- 🔢 Each device receives the highest published version that has a file for its device code
 - 📝 Translatable release notes (IT/EN)
 - 🏷️ Translatable firmware name (IT/EN)
 

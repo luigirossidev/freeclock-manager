@@ -3,7 +3,8 @@
 namespace App\Mcp\Tools\Firmware;
 
 use App\Mcp\Support\Presenter;
-use App\Models\Firmware;
+use App\Models\FirmwareFile;
+use App\Models\FirmwareRelease;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
@@ -12,7 +13,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsIdempotent;
 
 #[IsIdempotent]
-#[Description('Pubblica (active=true) o ritira (active=false) un firmware per gli aggiornamenti OTA. Attenzione: i dispositivi con quel device_code scaricano la versione attiva più alta. Usala solo quando l\'utente lo chiede esplicitamente.')]
+#[Description('Pubblica (active=true) o riporta in bozza (active=false) un rilascio firmware per gli aggiornamenti OTA. Per pubblicare serve almeno un file .bin. Attenzione: per ogni device code i dispositivi scaricano il rilascio pubblicato con la versione più alta. Usala solo quando l\'utente lo chiede esplicitamente.')]
 class SetFirmwareActive extends Tool
 {
     public function handle(Request $request): Response
@@ -22,31 +23,37 @@ class SetFirmwareActive extends Tool
             'active' => ['required', 'boolean'],
         ]);
 
-        $firmware = Firmware::find($data['id']);
+        $release = FirmwareRelease::find($data['id']);
 
-        if (! $firmware) {
-            return Response::error("Firmware {$data['id']} non trovato.");
+        if (! $release) {
+            return Response::error("Rilascio firmware {$data['id']} non trovato.");
         }
 
-        $firmware->is_active = $data['active'];
-        $firmware->save();
+        if ($data['active'] && ! $release->canBePublished()) {
+            return Response::error('Il rilascio non ha file .bin: aggiungine almeno uno con set-firmware-file prima di pubblicarlo.');
+        }
 
-        $latest = Firmware::where('device_code', $firmware->device_code)
-            ->where('is_active', true)
-            ->orderByDesc('version')
-            ->first();
+        $release->is_active = $data['active'];
+        $release->save();
+
+        $release->load('files.deviceCode');
 
         return Response::json([
-            ...Presenter::firmware($firmware->fresh()),
-            'ota_version_now_served' => $latest ? (int) $latest->version : null,
+            ...Presenter::firmware($release),
+            'ota_version_now_served' => $release->files
+                ->mapWithKeys(fn (FirmwareFile $file): array => [
+                    $file->deviceCode->code => FirmwareFile::latestPublishedFor($file->deviceCode->code)?->release->version,
+                ])
+                ->sortKeys()
+                ->all(),
         ]);
     }
 
     public function schema(JsonSchema $schema): array
     {
         return [
-            'id' => $schema->integer()->description('ID del firmware.')->required(),
-            'active' => $schema->boolean()->description('true = pubblicato per OTA, false = ritirato.')->required(),
+            'id' => $schema->integer()->description('ID del rilascio firmware.')->required(),
+            'active' => $schema->boolean()->description('true = pubblicato per OTA, false = bozza.')->required(),
         ];
     }
 }

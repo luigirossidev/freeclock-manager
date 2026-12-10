@@ -4,8 +4,11 @@ namespace Tests\Feature;
 
 use App\Mcp\Servers\FreeClockServer;
 use App\Mcp\Tools\Firmware\CreateFirmware;
+use App\Mcp\Tools\Firmware\GetFirmware;
+use App\Mcp\Tools\Firmware\ListDeviceCodes;
 use App\Mcp\Tools\Firmware\ListFirmware;
 use App\Mcp\Tools\Firmware\SetFirmwareActive;
+use App\Mcp\Tools\Firmware\SetFirmwareFile;
 use App\Mcp\Tools\Firmware\UpdateFirmware;
 use App\Mcp\Tools\News\CreateNews;
 use App\Mcp\Tools\News\GetNews;
@@ -13,7 +16,8 @@ use App\Mcp\Tools\News\ListNews;
 use App\Mcp\Tools\News\PublishNews;
 use App\Mcp\Tools\News\UnpublishNews;
 use App\Mcp\Tools\News\UpdateNews;
-use App\Models\Firmware;
+use App\Models\DeviceCode;
+use App\Models\FirmwareRelease;
 use App\Models\News;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -47,7 +51,8 @@ class McpServerTest extends TestCase
     {
         FreeClockServer::actingAs($this->user)->tools()->assertRegistered([
             ListNews::class, GetNews::class, CreateNews::class, UpdateNews::class, PublishNews::class, UnpublishNews::class,
-            ListFirmware::class, CreateFirmware::class, UpdateFirmware::class, SetFirmwareActive::class,
+            ListFirmware::class, GetFirmware::class, CreateFirmware::class, UpdateFirmware::class, SetFirmwareFile::class,
+            SetFirmwareActive::class, ListDeviceCodes::class,
         ]);
 
         $names = collect((new \ReflectionClass(FreeClockServer::class))->getDefaultProperties()['tools'])
@@ -114,48 +119,104 @@ class McpServerTest extends TestCase
         $this->assertSame(0, News::count());
     }
 
-    public function test_firmware_lifecycle(): void
+    public function test_firmware_release_lifecycle(): void
     {
+        DeviceCode::factory()->create(['code' => 'FC01']);
+        DeviceCode::factory()->create(['code' => 'FC02']);
+
+        // bozza senza file: solo i dettagli del rilascio
         FreeClockServer::actingAs($this->user)->tool(CreateFirmware::class, [
             'name' => ['it' => 'FreeClock v2'],
-            'device_code' => 'FC01',
             'version' => 2,
-            'bin_url' => 'https://files.test/firmware.bin',
             'notes' => ['it' => '- Corretto bug orario'],
-        ])->assertOk()->assertSee('"is_active":false');
+        ])->assertOk()->assertSee(['"is_active":false', '"files":[]']);
 
-        $firmware = Firmware::firstOrFail();
-        $this->assertStringStartsWith('firmware/', $firmware->bin_file);
-        Storage::disk('public')->assertExists($firmware->bin_file);
-        $this->assertStringContainsString('<li>Corretto bug orario</li>', $firmware->getTranslation('notes', 'it'));
+        $release = FirmwareRelease::firstOrFail();
+        $this->assertStringContainsString('<li>Corretto bug orario</li>', $release->getTranslation('notes', 'it'));
+
+        // senza file non si può pubblicare
+        FreeClockServer::actingAs($this->user)->tool(SetFirmwareActive::class, ['id' => $release->id, 'active' => true])
+            ->assertHasErrors();
+        $this->assertFalse($release->fresh()->is_active);
+
+        // device code non registrato
+        FreeClockServer::actingAs($this->user)->tool(SetFirmwareFile::class, [
+            'id' => $release->id, 'device_code' => 'XX99', 'bin_url' => 'https://files.test/firmware.bin',
+        ])->assertHasErrors(['FC01, FC02']);
+
+        // download fallito: nessun file associato
+        FreeClockServer::actingAs($this->user)->tool(SetFirmwareFile::class, [
+            'id' => $release->id, 'device_code' => 'FC01', 'bin_url' => 'https://files.test/missing.bin',
+        ])->assertHasErrors();
+        $this->assertSame(0, $release->files()->count());
+
+        FreeClockServer::actingAs($this->user)->tool(SetFirmwareFile::class, [
+            'id' => $release->id, 'device_code' => 'FC01', 'bin_url' => 'https://files.test/firmware.bin',
+        ])->assertOk()->assertSee('"device_code":"FC01"');
+
+        // un secondo file per lo stesso device code sostituisce il precedente
+        $previousBin = $release->files()->value('bin_file');
+        FreeClockServer::actingAs($this->user)->tool(SetFirmwareFile::class, [
+            'id' => $release->id, 'device_code' => 'FC01', 'bin_url' => 'https://files.test/firmware.bin',
+        ])->assertOk();
+        $this->assertSame(1, $release->files()->count());
+        $this->assertNotSame($previousBin, $release->files()->value('bin_file'));
+        Storage::disk('public')->assertMissing($previousBin);
+        Storage::disk('public')->assertExists($release->files()->value('bin_file'));
 
         // non ancora distribuito via OTA
         $this->get('/api/fw/ver?device=FC01')->assertSee('No firmware found');
 
-        // versione duplicata rifiutata
-        FreeClockServer::actingAs($this->user)->tool(CreateFirmware::class, [
-            'name' => ['it' => 'Doppione'], 'device_code' => 'FC01', 'version' => 2,
-            'bin_url' => 'https://files.test/firmware.bin',
-        ])->assertHasErrors();
-
-        // download fallito: nessun record creato
-        FreeClockServer::actingAs($this->user)->tool(CreateFirmware::class, [
-            'name' => ['it' => 'Rotto'], 'device_code' => 'FC01', 'version' => 3,
-            'bin_url' => 'https://files.test/missing.bin',
-        ])->assertHasErrors();
-        $this->assertSame(1, Firmware::count());
-
-        FreeClockServer::actingAs($this->user)->tool(SetFirmwareActive::class, ['id' => $firmware->id, 'active' => true])
-            ->assertOk()->assertSee('"ota_version_now_served":2');
+        FreeClockServer::actingAs($this->user)->tool(SetFirmwareActive::class, ['id' => $release->id, 'active' => true])
+            ->assertOk()->assertSee('"ota_version_now_served":{"FC01":2}');
         $this->get('/api/fw/ver?device=FC01')->assertSee('2');
+        $this->get('/api/fw/ver?device=FC02')->assertSee('No firmware found');
 
         FreeClockServer::actingAs($this->user)->tool(UpdateFirmware::class, [
-            'id' => $firmware->id, 'name' => ['en' => 'FreeClock v2 EN'],
+            'id' => $release->id, 'name' => ['en' => 'FreeClock v2 EN'],
         ])->assertOk();
-        $this->assertSame('FreeClock v2 EN', $firmware->fresh()->getTranslation('name', 'en'));
+        $this->assertSame('FreeClock v2 EN', $release->fresh()->getTranslation('name', 'en'));
 
         FreeClockServer::actingAs($this->user)->tool(ListFirmware::class, ['device_code' => 'FC01'])
             ->assertOk()->assertSee('"total":1');
+        FreeClockServer::actingAs($this->user)->tool(ListFirmware::class, ['device_code' => 'FC02'])
+            ->assertOk()->assertSee('"total":0');
+        FreeClockServer::actingAs($this->user)->tool(GetFirmware::class, ['id' => $release->id])
+            ->assertOk()->assertSee('notes_html');
+        FreeClockServer::actingAs($this->user)->tool(ListDeviceCodes::class)
+            ->assertOk()->assertSee(['FC01', 'FC02']);
+    }
+
+    public function test_create_firmware_with_files_and_duplicate_version(): void
+    {
+        DeviceCode::factory()->create(['code' => 'FC01']);
+        DeviceCode::factory()->create(['code' => 'FC02']);
+
+        FreeClockServer::actingAs($this->user)->tool(CreateFirmware::class, [
+            'name' => ['it' => 'FreeClock v3'],
+            'version' => 3,
+            'files' => [
+                ['device_code' => 'FC01', 'bin_url' => 'https://files.test/firmware.bin'],
+                ['device_code' => 'FC02', 'bin_url' => 'https://files.test/firmware.bin'],
+            ],
+        ])->assertOk()->assertSee(['"device_code":"FC01"', '"device_code":"FC02"', '"is_active":false']);
+
+        // versione già esistente
+        FreeClockServer::actingAs($this->user)->tool(CreateFirmware::class, [
+            'name' => ['it' => 'Doppione'], 'version' => 3,
+        ])->assertHasErrors();
+
+        // un download fallito annulla tutto il rilascio e rimuove i file già scaricati
+        FreeClockServer::actingAs($this->user)->tool(CreateFirmware::class, [
+            'name' => ['it' => 'Rotto'], 'version' => 4,
+            'files' => [
+                ['device_code' => 'FC01', 'bin_url' => 'https://files.test/firmware.bin'],
+                ['device_code' => 'FC02', 'bin_url' => 'https://files.test/missing.bin'],
+            ],
+        ])->assertHasErrors();
+
+        $this->assertSame(1, FirmwareRelease::count());
+        $this->assertCount(2, Storage::disk('public')->files('firmware'));
     }
 
     public function test_http_endpoint_requires_oauth_token(): void

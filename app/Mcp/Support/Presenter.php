@@ -2,7 +2,9 @@
 
 namespace App\Mcp\Support;
 
-use App\Models\Firmware;
+use App\Models\DeviceCode;
+use App\Models\FirmwareFile;
+use App\Models\FirmwareRelease;
 use App\Models\News;
 use Illuminate\Support\Facades\Storage;
 
@@ -45,26 +47,45 @@ class Presenter
     /**
      * @return array<string, mixed>
      */
-    public static function firmware(Firmware $firmware, bool $withNotes = false): array
+    public static function firmware(FirmwareRelease $release, bool $withNotes = false): array
     {
         $disk = Storage::disk('public');
+        $release->loadMissing('files.deviceCode');
 
         $data = [
-            'id' => $firmware->id,
-            'device_code' => $firmware->device_code,
-            'version' => (int) $firmware->version,
-            'is_active' => (bool) $firmware->is_active,
-            'name' => $firmware->getTranslations('name'),
-            'bin_file' => $firmware->bin_file,
-            'bin_size_bytes' => $firmware->bin_file && $disk->exists($firmware->bin_file) ? $disk->size($firmware->bin_file) : null,
-            'admin_url' => url("/admin/firmware/{$firmware->id}/edit"),
-            'updated_at' => $firmware->updated_at?->toIso8601String(),
+            'id' => $release->id,
+            'version' => (int) $release->version,
+            'is_active' => (bool) $release->is_active,
+            'name' => $release->getTranslations('name'),
+            'files' => $release->files
+                ->sortBy(fn (FirmwareFile $file): string => $file->deviceCode->code)
+                ->map(fn (FirmwareFile $file): array => [
+                    'device_code' => $file->deviceCode->code,
+                    'bin_file' => $file->bin_file,
+                    'bin_size_bytes' => $disk->exists($file->bin_file) ? $disk->size($file->bin_file) : null,
+                ])
+                ->values()
+                ->all(),
+            'admin_url' => url("/admin/firmware/{$release->id}/edit"),
+            'updated_at' => $release->updated_at?->toIso8601String(),
         ];
 
         if ($withNotes) {
-            $data['notes_html'] = $firmware->getTranslations('notes');
+            $data['notes_html'] = $release->getTranslations('notes');
         }
 
         return $data;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function deviceCode(DeviceCode $deviceCode): array
+    {
+        return [
+            'code' => $deviceCode->code,
+            'name' => $deviceCode->name,
+            'description' => $deviceCode->description,
+        ];
     }
 }
